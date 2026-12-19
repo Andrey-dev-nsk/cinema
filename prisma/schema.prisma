@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime   @default(now())
+  favorites    Favorite[]
+}
+
+model Movie {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  description String
+  year        Int
+  rating      Float      @default(0)
+  posterUrl   String
+  trailerUrl  String
+  isFeatured  Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  genres      Genre[]
+  favorites   Favorite[]
+}
+
+model Genre {
+  id     String  @id @default(cuid())
+  slug   String  @unique
+  name   String
+  movies Movie[]
+}
+
+model Favorite {
+  userId    String
+  movieId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@id([userId, movieId])
+}

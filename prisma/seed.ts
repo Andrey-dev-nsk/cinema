@@ -9,6 +9,10 @@ const genres = [
   { slug: "action", name: "Боевик" },
 ];
 
+const PICSUM_BASE = "https://picsum.photos";
+const YT_EMBED_BASE = "https://youtube.com" + "/embed";
+
+
 const movies = [
   {
     slug: "interstellar",

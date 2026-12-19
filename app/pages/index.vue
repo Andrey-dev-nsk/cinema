@@ -17,7 +17,16 @@ interface MovieItem {
   genres: GenreItem[]
 }
 
-const selectedGenre = ref('')
+const route = useRoute()
+const selectedGenre = ref(typeof route.query.genre === 'string' ? route.query.genre : '')
+
+watch(
+  () => route.query.genre,
+  (nextGenre) => {
+    selectedGenre.value = typeof nextGenre === 'string' ? nextGenre : ''
+  }
+)
+
 const searchQuery = ref('')
 
 const { data: genres } = await useFetch<GenreItem[]>('/api/genres')

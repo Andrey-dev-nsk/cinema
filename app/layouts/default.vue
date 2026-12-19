@@ -27,13 +27,37 @@ async function handleLogout() {
           </NuxtLink>
 
           <nav class="flex items-center gap-4 text-sm">
-            <NuxtLink to="/" class="hover:opacity-80">
-              Каталог
-            </NuxtLink>
-            <NuxtLink to="/favorites" class="hover:opacity-80">
-              Избранное
-            </NuxtLink>
-          </nav>
+  <NuxtLink
+    to="/"
+    exact-active-class="text-primary font-medium"
+    class="hover:opacity-80"
+  >
+    Каталог
+  </NuxtLink>
+  <NuxtLink
+    to="/genres"
+    active-class="text-primary font-medium"
+    class="hover:opacity-80"
+  >
+    Жанры
+  </NuxtLink>
+  <NuxtLink
+    to="/favorites"
+    active-class="text-primary font-medium"
+    class="hover:opacity-80"
+  >
+    Избранное
+  </NuxtLink>
+  <NuxtLink
+    v-if="user"
+    to="/admin"
+    active-class="text-primary font-medium"
+    class="hover:opacity-80"
+  >
+    Добавить
+  </NuxtLink>
+      </nav>
+
         </div>
 
         <div class="flex items-center gap-3">
